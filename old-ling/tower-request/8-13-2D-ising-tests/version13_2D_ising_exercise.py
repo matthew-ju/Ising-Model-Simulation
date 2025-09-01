@@ -1,0 +1,102 @@
+# Takes ~50 minutes to completely run with:
+# N_values = [20, 50, 100]
+# J = 1.0
+# n_steps = 700000
+# beta_values = np.linspace(0.1, 1.5, 15)
+
+import numpy as np
+import matplotlib.pyplot as plt
+from numba import njit, prange
+
+@njit
+def initialize_lattice(N):
+    return np.random.choice(np.array([-1, 1]), size=(N, N))
+
+@njit
+def compute_energy(lattice, J):
+    N = lattice.shape[0]
+    energy = 0.0
+    for i in range(N):
+        for j in range(N):
+            spin = lattice[i, j]
+            neighbors = lattice[(i+1) % N, j] + lattice[i, (j+1) % N] + lattice[(i-1) % N, j] + lattice[i, (j-1) % N]
+            energy -= J * spin * neighbors
+    return energy / 2.0 
+
+@njit
+def compute_magnetization(lattice):
+    return np.sum(lattice)
+
+@njit(parallel=True)
+def metropolis_algorithm(lattice, beta, J, n_steps):
+    N = lattice.shape[0]
+    for _ in prange(n_steps):
+        i = np.random.randint(0, N)
+        j = np.random.randint(0, N)
+        spin = lattice[i, j]
+        neighbors = lattice[(i+1) % N, j] + lattice[i, (j+1) % N] + lattice[(i-1) % N, j] + lattice[i, (j-1) % N]
+        delta_E = 2 * J * spin * neighbors
+        if delta_E < 0 or np.random.random() < np.exp(-delta_E * beta):
+            lattice[i, j] = -spin
+    return lattice
+
+def run_simulation(N, beta, J, n_steps):
+    lattice = initialize_lattice(N)
+    energies = np.zeros(n_steps)
+    magnetizations = np.zeros(n_steps)
+    
+    for step in range(n_steps):
+        metropolis_algorithm(lattice, beta, J, N * N)
+        energies[step] = compute_energy(lattice, J)
+        magnetizations[step] = compute_magnetization(lattice) / (N * N)
+        if step % 100000 == 0:
+            print(f"Step {step}: Energy = {energies[step]}, Average Spin/Magnetization = {magnetizations[step]}")
+    
+    avg_energy = np.mean(energies[-100000:])
+    avg_magnetization = np.mean(magnetizations[-100000:])
+    avg_magnetization_squared = np.mean(magnetizations[-100000:]**2)
+    return energies, magnetizations, avg_energy, avg_magnetization, avg_magnetization_squared
+
+def plot_temp_dependence(temperatures, avg_magnetizations, susceptibilities):
+    critical_temp = 2 / np.log(1 + np.sqrt(2))
+
+    plt.figure(figsize=(10, 5))
+    plt.plot(temperatures, avg_magnetizations, '-o', label='Average Magnetization')
+    plt.axvline(x=critical_temp, color='r', linestyle='--', label=f'Critical Temperature ≈ {critical_temp:.3f}')
+    plt.xlabel('Temperature (T)')
+    plt.ylabel('Average Magnetization')
+    plt.legend()
+    plt.title('Average Magnetization vs Temperature')
+    plt.savefig('average_magnetization_vs_temperature.png')
+    plt.show()
+
+    plt.figure(figsize=(10, 5))
+    plt.plot(temperatures, susceptibilities, '-o', label='Susceptibility')
+    plt.axvline(x=critical_temp, color='r', linestyle='--', label=f'Critical Temperature ≈ {critical_temp:.3f}')
+    plt.xlabel('Temperature (T)')
+    plt.ylabel('Susceptibility (X)')
+    plt.legend()
+    plt.title('Susceptibility vs Temperature')
+    plt.savefig('susceptibility_vs_temperature.png')
+    plt.show()
+
+N_values = [20, 50, 100]
+J = 1.0
+n_steps = 700000
+beta_values = np.linspace(0.1, 1.5, 15)
+temperatures = 1 / beta_values
+
+for N in N_values:
+    avg_energies = []
+    avg_magnetizations = []
+    susceptibilities = []
+    
+    print(f"Running simulations for system size N = {N}...")
+    for beta in beta_values:
+        energies, magnetizations, avg_energy, avg_magnetization, avg_magnetization_squared = run_simulation(N, beta, J, n_steps)
+        avg_energies.append(avg_energy)
+        avg_magnetizations.append(avg_magnetization)
+        susceptibility = beta * (avg_magnetization_squared - avg_magnetization**2)
+        susceptibilities.append(susceptibility)
+    
+    plot_temp_dependence(temperatures, avg_magnetizations, susceptibilities)

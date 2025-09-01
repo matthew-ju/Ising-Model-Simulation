@@ -1,0 +1,31 @@
+ok great! so now, i will give you further steps.
+
+ok here are some of my observations:
+- there is a clear first order transition from sigma  = 0.5, column 18. there is more of an in-between for sigma = 0.5, column 17
+- it converges at higher temperatures
+
+there is some feedback, or rather tips, for further steps that i have received from my instructor. these were notes given from a meeting so they may seem kind of scrambled. i am just telling you this for context by the way:
+- so right now, this is a monte carlo simulation, but i need to transition to a brute force calculation.
+- i may not find the exact physics
+- i should have the hamiltonian with spin degrees of freedom of each site
+- for a given realization for the random field, let's say sigma = 0.5, i want there to be 25 random numbers that obey gaussian distribution to the sigma = 0.5
+- For each realization (column) of the random field, compute all spin configuration to find the ground state energy: search the lowest E, then keep that number (simulation has to go through all 2^25 possibilities)
+- so give me the lowest energy configuration and find the lowest energy value
+- exact simulation, not monte carlo
+- long range ising model is more complicated (To see if there is a gap to see if there is a phase transition in the single step vs the multi step)
+- for all sigmas (0.1, 0.5, 1), do the exact calculation;
+- 10 realizations for each disorder, then average them, then compare with exact calculation
+- no partition function, calculate E
+
+so ultimately these are the steps i want you to take:
+so now, create a python code for a brute force simulation that follows these specs:
+- 5x5 lattice size (so there are around 2^2304 million possible spin states)
+- For each realization (column) of the random field (use the random gaussian dataset that we created before), compute all spin configuration to find the ground state energy: search the lowest E, then keep that number (each sigma has to go through all 2^25)
+- exact, not monte carlo
+- find and return (print) me the lowest energy configuration of the 1000 realizations, then draw a histogram that plots the distribution
+- for sigma = 0.1, use bin size = 0.01
+- for sigma = 0.5, use bin size = 0.05
+- for sigma = 1, use bin size = 0.1
+
+
+thank you!

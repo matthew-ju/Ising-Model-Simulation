@@ -1,0 +1,281 @@
+Processing realization 15/1000 for sigma=1...
+Debugging first few configurations:
+Config 1: Energy = -49.2381
+New lowest energy found: -49.2381 at configuration 1
+Config 2: Energy = -42.8426
+Config 3: Energy = -42.0156
+Config 4: Energy = -39.6201
+Config 5: Energy = -43.2945
+Config 6: Energy = -36.8990
+Config 7: Energy = -40.0719
+Config 8: Energy = -37.6764
+Config 9: Energy = -41.1978
+Config 10: Energy = -34.8023
+Checked 1000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 2000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 3000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 4000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 5000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 6000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 7000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 8000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 9000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 10000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 11000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 12000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 13000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 14000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 15000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 16000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 17000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 18000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 19000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 20000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 21000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 22000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 23000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 24000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 25000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 26000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 27000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 28000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 29000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 30000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 31000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 32000000/33554432 configurations. Current lowest energy: -49.2381
+Checked 33000000/33554432 configurations. Current lowest energy: -49.2381
+New lowest energy found: -50.7619 at configuration 33554432
+Processing realization 16/1000 for sigma=1...
+Debugging first few configurations:
+Config 1: Energy = -48.8052
+New lowest energy found: -48.8052 at configuration 1
+Config 2: Energy = -40.6276
+Config 3: Energy = -40.1533
+Config 4: Energy = -35.9757
+Config 5: Energy = -41.7247
+Config 6: Energy = -33.5472
+Config 7: Energy = -37.0728
+Config 8: Energy = -32.8952
+Config 9: Energy = -42.9201
+Config 10: Energy = -34.7426
+Checked 1000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 2000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 3000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 4000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 5000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 6000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 7000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 8000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 9000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 10000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 11000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 12000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 13000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 14000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 15000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 16000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 17000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 18000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 19000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 20000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 21000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 22000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 23000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 24000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 25000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 26000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 27000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 28000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 29000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 30000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 31000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 32000000/33554432 configurations. Current lowest energy: -48.8052
+Checked 33000000/33554432 configurations. Current lowest energy: -48.8052
+New lowest energy found: -51.1948 at configuration 33554432
+Processing realization 17/1000 for sigma=1...
+Debugging first few configurations:
+Config 1: Energy = -49.5232
+New lowest energy found: -49.5232 at configuration 1
+Config 2: Energy = -39.5961
+Config 3: Energy = -39.9077
+Config 4: Energy = -33.9806
+Config 5: Energy = -41.2945
+Config 6: Energy = -31.3675
+Config 7: Energy = -35.6790
+Config 8: Energy = -29.7519
+Config 9: Energy = -42.7526
+Config 10: Energy = -32.8255
+Checked 1000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 2000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 3000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 4000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 5000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 6000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 7000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 8000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 9000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 10000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 11000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 12000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 13000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 14000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 15000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 16000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 17000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 18000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 19000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 20000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 21000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 22000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 23000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 24000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 25000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 26000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 27000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 28000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 29000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 30000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 31000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 32000000/33554432 configurations. Current lowest energy: -49.5232
+Checked 33000000/33554432 configurations. Current lowest energy: -49.5232
+New lowest energy found: -50.4768 at configuration 33554432
+Processing realization 18/1000 for sigma=1...
+Debugging first few configurations:
+Config 1: Energy = -46.1954
+New lowest energy found: -46.1954 at configuration 1
+Config 2: Energy = -37.1041
+Config 3: Energy = -37.0638
+Config 4: Energy = -31.9724
+Config 5: Energy = -38.8282
+Config 6: Energy = -29.7368
+Config 7: Energy = -33.6966
+Config 8: Energy = -28.6052
+Config 9: Energy = -37.1645
+Config 10: Energy = -28.0732
+Checked 1000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 2000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 3000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 4000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 5000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 6000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 7000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 8000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 9000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 10000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 11000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 12000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 13000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 14000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 15000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 16000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 17000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 18000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 19000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 20000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 21000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 22000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 23000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 24000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 25000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 26000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 27000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 28000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 29000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 30000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 31000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 32000000/33554432 configurations. Current lowest energy: -46.1954
+Checked 33000000/33554432 configurations. Current lowest energy: -46.1954
+New lowest energy found: -47.2243 at configuration 33030144
+New lowest energy found: -53.8046 at configuration 33554432
+Processing realization 19/1000 for sigma=1...
+Debugging first few configurations:
+Config 1: Energy = -50.5206
+New lowest energy found: -50.5206 at configuration 1
+Config 2: Energy = -43.5070
+Config 3: Energy = -41.1835
+Config 4: Energy = -38.1700
+Config 5: Energy = -41.4487
+Config 6: Energy = -34.4352
+Config 7: Energy = -36.1117
+Config 8: Energy = -33.0981
+Config 9: Energy = -42.8737
+Config 10: Energy = -35.8601
+Checked 1000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 2000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 3000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 4000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 5000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 6000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 7000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 8000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 9000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 10000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 11000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 12000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 13000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 14000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 15000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 16000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 17000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 18000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 19000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 20000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 21000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 22000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 23000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 24000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 25000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 26000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 27000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 28000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 29000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 30000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 31000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 32000000/33554432 configurations. Current lowest energy: -50.5206
+Checked 33000000/33554432 configurations. Current lowest energy: -50.5206
+Processing realization 20/1000 for sigma=1...
+Debugging first few configurations:
+Config 1: Energy = -53.3691
+New lowest energy found: -53.3691 at configuration 1
+Config 2: Energy = -47.0042
+Config 3: Energy = -44.2713
+Config 4: Energy = -41.9064
+Config 5: Energy = -44.3833
+Config 6: Energy = -38.0184
+Config 7: Energy = -39.2855
+Config 8: Energy = -36.9206
+Config 9: Energy = -44.3152
+Config 10: Energy = -37.9503
+Checked 1000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 2000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 3000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 4000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 5000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 6000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 7000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 8000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 9000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 10000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 11000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 12000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 13000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 14000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 15000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 16000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 17000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 18000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 19000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 20000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 21000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 22000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 23000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 24000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 25000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 26000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 27000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 28000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 29000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 30000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 31000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 32000000/33554432 configurations. Current lowest energy: -53.3691
+Checked 33000000/33554432 configurations. Current lowest energy: -53.3691
