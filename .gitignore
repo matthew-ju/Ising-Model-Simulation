@@ -1,0 +1,46 @@
+# ── macOS ──────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# ── Python ─────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+.eggs/
+dist/
+build/
+*.so
+
+# ── Virtual environments ────────────────────────────────────────────
+.venv/
+venv/
+env/
+.env
+
+# ── Jupyter ─────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── Generated output files ──────────────────────────────────────────
+# Simulation scripts write .xlsx and .png output to their working dir;
+# keep only the curated results in data/ and figures/ that are already
+# committed. Ignore any scratch output at the repo root or inside sims.
+*.xlsx
+*.png
+
+# Re-include curated figures and data that belong in the repo
+!figures/**/*.png
+!data/gaussian_fields/*.xlsx
+!data/results/**/*.xlsx
+
+# ── IDE / Editor ────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo

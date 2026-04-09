@@ -1,91 +1,164 @@
-import pandas as pd
+"""post_process.py — Parse simulation log files and export results to Excel.
+
+Reads a raw text log produced by an RFIM Monte Carlo run (e.g. the output
+of approach_1_field_init.py redirected to a file) and extracts per-
+temperature thermodynamic quantities (energy, susceptibility, specific heat,
+magnetization) for each (σ, column) combination.
+
+Each combination is written to a separate sheet in an output Excel workbook,
+enabling downstream analysis in pandas or Excel.
+
+Usage
+-----
+    python post_process.py                        # uses defaults below
+    python post_process.py --input my_log.txt --output results.xlsx
+"""
+
+import argparse
 import re
 
-# File paths for input data and output Excel file
-input_file = 'sigma_1.1_spin_model_data.txt'
-output_file = 'spin_model_results.xlsx'
+import pandas as pd
 
-# Define regex patterns to extract data
-temperature_pattern = re.compile(r'at T = ([\d\.]+)')
-energy_pattern = re.compile(r'Mean Energy:\s+([-\d\.]+)')
-susceptibility_pattern = re.compile(r'Mean Susceptibility:\s+([-\d\.]+)')
-specific_heat_pattern = re.compile(r'Specific Heat:\s+([-\d\.]+)')
-magnetization_pattern = re.compile(r'Mean Magnetization:\s+([-\d\.]+)')
 
-# Initialize storage for extracted data for different sheets
-data = {
-    (1.1, 8): [],
-    (1.1, 15): [],
-    (1.1, 16): [],
-    (1.05, 10): [],
-    (1, 1): []
-}
+# ── Default file paths ───────────────────────────────────────────────────────
+DEFAULT_INPUT: str = "sigma_1.1_spin_model_data.txt"
+DEFAULT_OUTPUT: str = "spin_model_results.xlsx"
 
-# Helper function to determine the current key (sigma, col) based on a line
-def get_key_from_line(line):
-    if 'sigma = 1.1, column = 8' in line:
-        return (1.1, 8)
-    elif 'sigma = 1.1, column = 15' in line:
-        return (1.1, 15)
-    elif 'sigma = 1.1, column = 16' in line:
-        return (1.1, 16)
-    elif 'sigma = 1.05, column = 10' in line:
-        return (1.05, 10)
-    elif 'sigma = 1, column = 1' in line:
-        return (1, 1)
+# Keys identifying each (sigma, column) simulation block in the log file
+SIMULATION_KEYS: list[tuple[float, int]] = [
+    (1.1, 8),
+    (1.1, 15),
+    (1.1, 16),
+    (1.05, 10),
+    (1.0, 1),
+]
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Compiled regex patterns for extracting scalar values from log lines
+_RE_TEMPERATURE   = re.compile(r"at T = ([\d\.]+)")
+_RE_ENERGY        = re.compile(r"Mean Energy:\s+([-\d\.]+)")
+_RE_SUSCEPTIBILITY = re.compile(r"Mean Susceptibility:\s+([-\d\.]+)")
+_RE_SPECIFIC_HEAT = re.compile(r"Specific Heat:\s+([-\d\.]+)")
+_RE_MAGNETIZATION = re.compile(r"Mean Magnetization:\s+([-\d\.]+)")
+
+
+def get_key_from_line(line: str) -> tuple[float, int] | None:
+    """Identify which (sigma, column) block a log line belongs to.
+
+    Checks whether the line contains a simulation-header string for any of
+    the known (sigma, column) pairs defined in ``SIMULATION_KEYS``.
+
+    Args:
+        line: A single text line from the simulation log file.
+
+    Returns:
+        The matching ``(sigma, col)`` key tuple, or ``None`` if the line is
+        not a simulation header.
+    """
+    for sigma, col in SIMULATION_KEYS:
+        if f"sigma = {sigma}, column = {col}" in line:
+            return (sigma, col)
     return None
 
-# Read the input file and extract data
-current_key = None
-current_temperature = None
 
-with open(input_file, 'r') as file:
-    for line in file:
-        # Check if the line indicates a new simulation block (key update)
-        new_key = get_key_from_line(line)
-        if new_key:
-            current_key = new_key
+def parse_log(input_path: str) -> dict[tuple[float, int], list[list[float]]]:
+    """Parse a simulation log file and extract tabular thermodynamic data.
 
-        # Extract temperature
-        temp_match = temperature_pattern.search(line)
-        if temp_match:
-            current_temperature = float(temp_match.group(1))
+    Scans the file line-by-line, identifies simulation-block headers to track
+    the active (sigma, column) key, then accumulates rows of
+    [Temperature, Mean Energy, Mean Susceptibility, Specific Heat, Mean Magnetization]
+    whenever all five quantities appear consecutively in the log.
 
-        # Extract energy, susceptibility, specific heat, and magnetization
-        energy_match = energy_pattern.search(line)
-        susceptibility_match = susceptibility_pattern.search(line)
-        specific_heat_match = specific_heat_pattern.search(line)
-        magnetization_match = magnetization_pattern.search(line)
+    Args:
+        input_path: Path to the raw simulation log text file.
 
-        # If all measurements are found, store them under the current key
-        if (
-            current_key
-            and current_temperature is not None
-            and energy_match
-            and susceptibility_match
-            and specific_heat_match
-            and magnetization_match
-        ):
-            mean_energy = float(energy_match.group(1))
-            susceptibility = float(susceptibility_match.group(1))
-            specific_heat = float(specific_heat_match.group(1))
-            mean_magnetization = float(magnetization_match.group(1))
+    Returns:
+        Dict mapping each ``(sigma, col)`` key to a list of data rows, where
+        each row is ``[temperature, energy, susceptibility, specific_heat, magnetization]``.
+    """
+    data: dict[tuple[float, int], list[list[float]]] = {key: [] for key in SIMULATION_KEYS}
+    current_key: tuple[float, int] | None = None
+    current_temperature: float | None = None
 
-            # Append the data to the correct sheet based on the key
-            data[current_key].append([
-                current_temperature, mean_energy, susceptibility, specific_heat, mean_magnetization
-            ])
+    with open(input_path, "r") as fh:
+        for line in fh:
+            new_key = get_key_from_line(line)
+            if new_key is not None:
+                current_key = new_key
+                continue
 
-# Write the data to an Excel file with multiple sheets
-with pd.ExcelWriter(output_file) as writer:
-    for (sigma, col), rows in data.items():
-        # Convert the data to a DataFrame
-        df = pd.DataFrame(rows, columns=[
-            'Temperature', 'Mean Energy', 'Mean Susceptibility', 'Specific Heat', 'Mean Magnetization'
-        ])
+            if m := _RE_TEMPERATURE.search(line):
+                current_temperature = float(m.group(1))
 
-        # Save the DataFrame to the appropriate sheet
-        sheet_name = f'sigma_{sigma}_col_{col}'
-        df.to_excel(writer, sheet_name=sheet_name, index=False)
+            e_match   = _RE_ENERGY.search(line)
+            s_match   = _RE_SUSCEPTIBILITY.search(line)
+            c_match   = _RE_SPECIFIC_HEAT.search(line)
+            mag_match = _RE_MAGNETIZATION.search(line)
 
-print(f"Data successfully saved to {output_file}")
+            if current_key and current_temperature is not None and all(
+                [e_match, s_match, c_match, mag_match]
+            ):
+                data[current_key].append([
+                    current_temperature,
+                    float(e_match.group(1)),
+                    float(s_match.group(1)),
+                    float(c_match.group(1)),
+                    float(mag_match.group(1)),
+                ])
+
+    return data
+
+
+def write_excel(
+    data: dict[tuple[float, int], list[list[float]]],
+    output_path: str,
+) -> None:
+    """Write the parsed simulation data to a multi-sheet Excel workbook.
+
+    Each ``(sigma, col)`` pair is written to a sheet named
+    ``sigma_{sigma}_col_{col}``.
+
+    Args:
+        data: Dict as returned by :func:`parse_log`; maps ``(sigma, col)``
+              to a list of data rows.
+        output_path: Destination ``.xlsx`` file path.
+    """
+    columns = ["Temperature", "Mean Energy", "Mean Susceptibility", "Specific Heat", "Mean Magnetization"]
+    with pd.ExcelWriter(output_path) as writer:
+        for (sigma, col), rows in data.items():
+            df = pd.DataFrame(rows, columns=columns)
+            sheet_name = f"sigma_{sigma}_col_{col}"
+            df.to_excel(writer, sheet_name=sheet_name, index=False)
+    print(f"Data successfully saved to '{output_path}'.")
+
+
+def parse_args() -> argparse.Namespace:
+    """Parse command-line arguments.
+
+    Returns:
+        Parsed :class:`argparse.Namespace` with attributes ``input`` and
+        ``output``.
+    """
+    parser = argparse.ArgumentParser(
+        description="Parse an RFIM simulation log and export results to Excel.",
+        formatter_class=argparse.ArgumentDefaultsHelpFormatter,
+    )
+    parser.add_argument(
+        "--input",
+        type=str,
+        default=DEFAULT_INPUT,
+        help="Path to the raw simulation log text file.",
+    )
+    parser.add_argument(
+        "--output",
+        type=str,
+        default=DEFAULT_OUTPUT,
+        help="Destination .xlsx output file path.",
+    )
+    return parser.parse_args()
+
+
+if __name__ == "__main__":
+    args = parse_args()
+    parsed_data = parse_log(args.input)
+    write_excel(parsed_data, args.output)
