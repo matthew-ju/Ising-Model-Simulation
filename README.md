@@ -53,22 +53,27 @@ Monte Carlo simulations and brute-force exact enumeration for the **2D Ising mod
 
 ```
 .
+├── src/
+│   └── ising/                 # Core library (logic, I/O, plotting)
+│       ├── core.py            # Metropolis, Energy, JIT-loops
+│       ├── thermodynamics.py  # Onsager exact solutions
+│       ├── io.py              # Path and data management
+│       └── plotting.py        # Reusable visualization functions
 ├── simulations/
 │   ├── ising_2d/
-│   │   └── monte_carlo_2d.py          # Pure 2D Ising MC sweep; Onsager comparison
-│   └── random_field_ising/
-│       ├── approach_1_field_init.py   # Init: spins aligned to local field sign
-│       ├── approach_2_random_init.py  # Init: fully random ±1
-│       ├── approach_3_ferro_init.py   # Init: fully ferromagnetic (+1)
-│       ├── extended_analysis.py       # Focused analysis at σ = 1.1
-│       └── post_process.py            # Parse log files → Excel (CLI)
+│   │   └── monte_carlo_2d.py  # Pure 2D Ising MC sweep
+│   └── rfim/                  # Standardized RFIM experiments
+│       └── run_field_init.py  # Example of the new standardized script
 ├── exact_enumeration/
-│   ├── pure_exact_calculation.py      # Enumerate all 2²⁵ pure Ising configs
-│   ├── random_exact_calculation.py    # Same for RFIM with Gaussian disorder (CLI)
-│   └── generate_gaussian_dataset.py  # Generate random-field datasets (CLI)
-├── figures/                           # Curated result plots
-├── data/                              # Pre-generated datasets and processed results
-├── archive/                           # Legacy scripts and raw log files
+│   ├── pure_exact_calculation.py     # Pure Ising enumeration
+│   ├── random_exact_calculation.py   # RFIM enumeration
+│   └── generate_gaussian_dataset.py # Generate disorder datasets
+├── data/
+│   ├── gaussian_fields/       # Raw input datasets
+│   └── results/               # Simulation Registry (organized by run)
+│       └── rfim/
+│           └── <sim_id>/      # Data and plots for a specific run
+├── figures/                   # Curated result plots
 ├── requirements.txt
 └── README.md
 ```
@@ -125,20 +130,18 @@ python simulations/ising_2d/monte_carlo_2d.py
 
 Runs a temperature sweep (T ∈ [0.5, 7.0], 250 points) for a 48×48 lattice and saves four plots.
 
-### RFIM — Three Initialization Approaches
+### RFIM — Standardized Simulations
+The new simulation scripts use the `ising` core library and organize results into a unique timestamped directory under `data/results/rfim/<sim_id>/`.
 
 ```bash
-# Approach 1: Field-aligned initialization
-python simulations/random_field_ising/approach_1_field_init.py
-
-# Approach 2: Random initialization
-python simulations/random_field_ising/approach_2_random_init.py
-
-# Approach 3: Ferromagnetic initialization
-python simulations/random_field_ising/approach_3_ferro_init.py
+# Run the field-aligned initialization experiment
+python simulations/rfim/run_field_init.py
 ```
 
-Each script expects `gaussian_data.xlsx` in the working directory (see [Generating Datasets](#generating-datasets) below).
+Each run generates:
+- `sim_data.xlsx`: Full tabular thermodynamic data.
+- `configs/*.png`: Final spin configurations for each realization.
+- `magnetization_v_T.png`: Summary plot for the entire simulation run.
 
 ### Exact Enumeration
 
@@ -147,26 +150,17 @@ Each script expects `gaussian_data.xlsx` in the working directory (see [Generati
 python exact_enumeration/pure_exact_calculation.py
 
 # RFIM — specify disorder realization and strength
-python exact_enumeration/random_exact_calculation.py --sigma 1.0 --col 3 --input data/gaussian_fields/gaussian_fields.xlsx
+python exact_enumeration/random_exact_calculation.py --sigma 1.0 --col 3 --input data/gaussian_fields/rfim_gaussian_data.xlsx
 ```
 
 ### Generating Datasets
 
 ```bash
 # Generate 100 disorder realizations for a 5×5 lattice (25 sites × 100 cols)
-python exact_enumeration/generate_gaussian_dataset.py --rows 25 --cols 100 --output data/gaussian_fields/gaussian_fields.xlsx
+python exact_enumeration/generate_gaussian_dataset.py --rows 25 --cols 100 --output data/gaussian_fields/rfim_gaussian_data.xlsx
 
 # Reproducible with a fixed seed
 python exact_enumeration/generate_gaussian_dataset.py --seed 42
-```
-
-### Post-Processing Simulation Logs
-
-```bash
-# Parse a raw text log and export to Excel
-python simulations/random_field_ising/post_process.py \
-    --input sigma_1.1_spin_model_data.txt \
-    --output data/results/rfim/sigma_1.1_results.xlsx
 ```
 
 ---
