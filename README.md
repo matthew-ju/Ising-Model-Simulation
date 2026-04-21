@@ -23,14 +23,6 @@ Monte Carlo simulations and brute-force exact enumeration for the **2D Ising mod
 
 ## Results Gallery
 
-### 2D Ising Model
-
-| Energy vs Temperature | Susceptibility vs Temperature |
-|:---:|:---:|
-| ![Energy vs T](figures/ising_2d/48N_energy_vs_temperature.png) | ![Susceptibility vs T](figures/ising_2d/48N_magnetic_susceptibility_vs_temperature.png) |
-
-*Energy and susceptibility for a 48×48 lattice. The susceptibility peak marks T_c.*
-
 ### Random Field Ising Model
 
 | Magnetization vs Temperature | Spin Configuration (σ = 1.1) |
